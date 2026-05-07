@@ -43,6 +43,17 @@ export const SubmissionsPage: React.FC = () => {
     window.location.hash = `#edit/${submission.id}`;
   };
 
+  const handleDelete = async (id: string) => {
+  try {
+    await apiService.deleteSubmission(id);
+
+    // Refresh list
+    fetchSubmissions();
+  } catch (err) {
+    console.error('Delete failed', err);
+  }
+};
+
   if (isLoading) {
     return (
       <div className="submissions-page">
@@ -90,6 +101,7 @@ export const SubmissionsPage: React.FC = () => {
               key={submission.id}
               submission={submission}
               onEdit={handleEdit}
+              onDelete={handleDelete}
             />
           ))}
         </div>

@@ -1,13 +1,15 @@
 import React from 'react';
 import type { Submission } from '../../domain/entities/Submission/Submission';
 import './SubmissionList.css';
+import { FaTrash } from 'react-icons/fa';
 
 interface SubmissionItemProps {
   submission: Submission;
   onEdit?: (submission: Submission) => void;
+  onDelete: (id: string) => void;
 }
 
-export const SubmissionItem: React.FC<SubmissionItemProps> = ({ submission, onEdit }) => {
+export const SubmissionItem: React.FC<SubmissionItemProps> = ({ submission, onEdit, onDelete }) => {
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
     return date.toLocaleString('en-US', {
@@ -35,9 +37,13 @@ export const SubmissionItem: React.FC<SubmissionItemProps> = ({ submission, onEd
             className="edit-button"
             onClick={() => onEdit(submission)}
             title="Edit submission"
-          >
+            >
             ✏️ Edit
           </button>
+
+          <button onClick={() => onDelete(submission.id)} className="delete-button">
+  <FaTrash />
+</button>
         </div>
       )}
     </div>
