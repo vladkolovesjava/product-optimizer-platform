@@ -1,17 +1,14 @@
 import { GetSubmissionsResponse } from '../../../presentation/responses/Submission/GetSubmissionsResponse';
-import { ISubmissionRepository } from '../../../infrastructure/fileSystem/fileRepository';
+import { ISubmissionRepository } from '../../../infrastructure/submissions/interfaces/ISubmissionRepository';
 
 export class GetAllSubmissionsUseCase {
-  constructor(private repository: ISubmissionRepository) {}
+  constructor(private repository: ISubmissionRepository) { }
 
   async execute(): Promise<GetSubmissionsResponse> {
     const submissions = await this.repository.findAll();
 
-    // Filter out soft-deleted submissions
-  const activeSubmissions = submissions.filter((s) => !s.deletedAt);
-
     // Sort by creation date (newest first)
-    const sortedSubmissions = activeSubmissions.sort((a, b) =>
+    const sortedSubmissions = submissions.sort((a, b) =>
       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
 

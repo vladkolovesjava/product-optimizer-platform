@@ -44,15 +44,13 @@ export const SubmissionsPage: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-  try {
-    await apiService.deleteSubmission(id);
-
-    // Refresh list
-    fetchSubmissions();
-  } catch (err) {
-    console.error('Delete failed', err);
-  }
-};
+    try {
+      await apiService.deleteSubmission(id);
+      setSubmissions((prev) => prev.filter((s) => s.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete submission');
+    }
+  };
 
   if (isLoading) {
     return (
